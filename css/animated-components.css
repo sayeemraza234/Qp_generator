@@ -1,0 +1,970 @@
+/**
+ * Animated Icon & Password Strength Styling
+ * 
+ * Components:
+ * - .animated-icon-container: Lottie/SVG icon holder
+ * - .animated-icon-fallback: SVG fallback styling
+ * - .strength-checklist: Password requirement checklist
+ * - .strength-meter-container: Strength progress bar
+ * - .strength-item: Individual checklist item
+ */
+
+/* ==================== ANIMATED ICON STYLES ==================== */
+
+.animated-icon-container {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    border-radius: 6px;
+    background: rgba(17, 24, 39, 0.8);
+    border: 1px solid rgba(75, 85, 99, 0.2);
+    color: #9ca3af;
+    transition: all 0.2s ease;
+    backdrop-filter: blur(8px);
+    cursor: pointer;
+}
+
+.animated-icon-container:hover {
+    background: rgba(31, 41, 55, 0.9);
+    border-color: rgba(99, 102, 241, 0.3);
+    color: #c7d2fe;
+}
+
+.animated-icon-container.focused {
+    background: rgba(31, 41, 55, 0.9);
+    border-color: rgba(99, 102, 241, 0.5);
+    color: #a5b4fc;
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.1);
+}
+
+.animated-icon-container.fallback-active {
+    color: #9ca3af;
+}
+
+.animated-icon-container svg {
+    width: 18px;
+    height: 18px;
+    overflow: visible;
+}
+
+/* Fallback SVG animation */
+.animated-icon-fallback {
+    color: inherit;
+}
+
+@keyframes pulse-icon {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.6;
+    }
+}
+
+@keyframes float-icon {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-2px);
+    }
+}
+
+@keyframes scale-icon {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.animated-icon-fallback {
+    animation: pulse-icon 2.5s ease-in-out infinite;
+}
+
+.animated-icon-fallback.focused {
+    animation: float-icon 1.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animated-icon-container,
+    .animated-icon-fallback {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Mobile responsive */
+@media (max-width: 480px) {
+    .animated-icon-container {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        min-height: 40px;
+        border-radius: 8px;
+    }
+}
+
+/* ==================== PASSWORD STRENGTH STYLES ==================== */
+
+.strength-container {
+    margin-top: 8px;
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Strength Meter */
+.strength-meter-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    background: rgba(17, 24, 39, 0.5);
+    border: 1px solid rgba(75, 85, 99, 0.2);
+    border-radius: 6px;
+    backdrop-filter: blur(4px);
+    transition: all 0.2s ease;
+}
+
+.strength-meter-bar {
+    width: 100%;
+    height: 4px;
+    background: rgba(75, 85, 99, 0.3);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.strength-meter-fill {
+    height: 100%;
+    background: #6b7280;
+    width: 0%;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+.strength-meter-text {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+}
+
+.strength-meter-label {
+    color: #9ca3af;
+    font-weight: 500;
+}
+
+.strength-meter-level {
+    font-weight: 600;
+    color: #6b7280;
+    transition: color 0.2s ease;
+}
+
+.strength-meter-level.neutral {
+    color: #9ca3af;
+}
+
+.strength-meter-level.level-0 {
+    color: #ef4444;
+}
+
+.strength-meter-level.level-1 {
+    color: #f97316;
+}
+
+.strength-meter-level.level-2 {
+    color: #eab308;
+}
+
+.strength-meter-level.level-3 {
+    color: #84cc16;
+}
+
+.strength-meter-level.level-4 {
+    color: #22c55e;
+}
+
+/* Strength Suggestions */
+.strength-suggestions {
+    font-size: 12px;
+    color: var(--text-secondary, #4b5563);
+    line-height: 1.5;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.suggestion-warning {
+    color: #f97316;
+    margin: 0 0 8px;
+    padding: 8px;
+    background: rgba(249, 115, 22, 0.05);
+    border-left: 2px solid #f97316;
+    border-radius: 4px;
+}
+
+.suggestions-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.suggestions-list li {
+    padding: 4px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.suggestions-list li::before {
+    content: '💡';
+    flex-shrink: 0;
+}
+
+/* Strength Checklist */
+.strength-checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px;
+    background: rgba(17, 24, 39, 0.5);
+    border: 1px solid rgba(75, 85, 99, 0.2);
+    border-radius: 6px;
+    backdrop-filter: blur(4px);
+}
+
+.strength-item {
+    display: grid;
+    grid-template-columns: 20px 1fr auto;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 8px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    font-size: 12px;
+}
+
+.strength-item.invalid {
+    color: #9ca3af;
+}
+
+.strength-item.valid {
+    color: #10b981;
+    background: rgba(16, 185, 129, 0.08);
+}
+
+.strength-item-icon {
+    font-size: 14px;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.strength-item.valid .strength-item-icon {
+    animation: checkmark 0.3s ease;
+}
+
+@keyframes checkmark {
+    0% {
+        transform: scale(0.8);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.strength-item-label {
+    font-weight: 500;
+    flex: 1;
+}
+
+.strength-item-status {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    opacity: 0.7;
+}
+
+.strength-item.valid .strength-item-status {
+    color: #10b981;
+    opacity: 1;
+}
+
+/* Screen reader only text */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* Form hint text */
+.form-hint {
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted, #6b7280);
+    margin-top: 4px;
+    font-style: italic;
+}
+
+/* Focus styles for accessibility */
+.strength-item:focus-within {
+    outline: 2px solid rgba(59, 130, 246, 0.5);
+    outline-offset: 2px;
+}
+
+/* Enhanced input styling when validation is in progress */
+input[aria-invalid="true"] {
+    border-color: #ef4444 !important;
+}
+
+input[aria-invalid="false"] {
+    border-color: #10b981 !important;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    .strength-meter-container,
+    .strength-checklist {
+        padding: 10px;
+        gap: 10px;
+    }
+
+    .strength-item {
+        font-size: 12px;
+        gap: 10px;
+    }
+
+    .strength-meter-bar {
+        height: 5px;
+    }
+}
+
+@media (max-width: 480px) {
+    .strength-meter-container,
+    .strength-checklist {
+        padding: 8px;
+        gap: 8px;
+    }
+
+    .strength-item {
+        grid-template-columns: 20px 1fr;
+        font-size: 11px;
+        gap: 8px;
+    }
+
+    .strength-item-status {
+        display: none;
+    }
+
+    .strength-item-icon {
+        font-size: 14px;
+    }
+}
+
+/* ==================== INTEGRATION WITH FORM INPUTS ==================== */
+
+/* Password input group with icon */
+.input-group.password-group {
+    position: relative;
+    display: block; /* stack so absolute icon can overlap cleanly */
+    align-items: center;
+    gap: 12px;
+    padding: 6px 0;
+    background: transparent;
+    border: none;
+}
+
+.input-group.password-group .animated-icon-container {
+    order: -1;
+    position: static;
+    margin-right: 0;
+    flex-shrink: 0;
+}
+
+.input-group.password-group .form-input {
+    width: 100%;
+    margin: 0;
+    padding: 12px 52px 12px 16px !important; /* space on right for toggle */
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+    background: var(--bg-glass, rgba(255, 255, 255, 0.03));
+}
+
+.input-group.password-group .toggle-password {
+    order: 2;
+    position: static;
+    margin-right: 0;
+    margin-left: 0;
+    flex-shrink: 0;
+    padding: 4px 8px;
+    background: transparent;
+}
+
+/* ==================== CREATIVE 3D ANIMATED LOCK ==================== */
+
+/* Left lock icon used as password toggle */
+.toggle-lock {
+    position: absolute;
+    cursor: pointer;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    z-index: 20;
+    width: 40px;
+    height: 40px;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.toggle-lock:hover {
+    transform: translateY(-50%) scale(1.15);
+}
+
+.toggle-lock:focus {
+    outline: 2px solid rgba(99, 102, 241, 0.4);
+    outline-offset: 3px;
+    border-radius: 8px;
+}
+
+/* Right-aligned simple eye toggle variant */
+.toggle-lock.right-toggle {
+    left: auto;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    padding: 0;
+}
+
+/* Reduce size of icon inside simple toggle */
+.toggle-lock.right-toggle i {
+    font-size: 18px;
+    color: var(--text-muted);
+    transition: color 0.2s ease;
+}
+
+.toggle-lock.right-toggle:hover i {
+    color: var(--text-primary);
+}
+
+/* Lock icon SVG styling - MUCH LARGER */
+.lock-icon {
+    display: block;
+    width: 40px !important;
+    height: 40px !important;
+    transform-style: preserve-3d;
+    perspective: 200px;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Locked state - idle floating animation */
+.lock-icon.locked {
+    animation: lockFloat 3s ease-in-out infinite;
+}
+
+@keyframes lockFloat {
+    0%, 100% {
+        transform: translateY(0px) rotateX(0deg);
+    }
+    50% {
+        transform: translateY(-3px) rotateX(5deg);
+    }
+}
+
+/* Unlocked state */
+.lock-icon.unlocked .lock-body {
+    /* fill is set dynamically via JS using the SVG's data-unlockfill attribute */
+    animation: bodyPulse 0.6s ease-out;
+}
+
+.lock-icon.unlocked .lock-shackle-closed {
+    opacity: 0;
+    transform: translateX(-5px);
+    transition: all 0.4s ease-out;
+}
+
+.lock-icon.unlocked .lock-shackle-open {
+    opacity: 1 !important;
+    animation: shackleOpen 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes shackleOpen {
+    0% {
+        transform: rotate(0deg);
+        opacity: 0;
+    }
+    60% {
+        transform: rotate(-25deg);
+    }
+    100% {
+        transform: rotate(-20deg);
+        opacity: 1;
+    }
+}
+
+@keyframes bodyPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.08);
+    }
+}
+
+/* Sparkle lightning effects */
+.lock-icon.unlocked .sparkle {
+    animation: sparkle 0.8s ease-out forwards;
+}
+
+.lock-icon.unlocked .sparkle:nth-child(6) {
+    animation-delay: 0s;
+}
+
+.lock-icon.unlocked .sparkle:nth-child(7) {
+    animation-delay: 0.15s;
+}
+
+.lock-icon.unlocked .sparkle:nth-child(8) {
+    animation-delay: 0.3s;
+}
+
+@keyframes sparkle {
+    0% {
+        opacity: 0;
+        transform: scale(0);
+    }
+    40% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+}
+
+/* Glow effect when locked */
+.lock-icon.locked .lock-body {
+    animation: lockGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes lockGlow {
+    0% {
+        filter: drop-shadow(0 0 3px rgba(99, 102, 241, 0.4));
+    }
+    100% {
+        filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.6));
+    }
+}
+
+/* Lightning flash on click */
+.toggle-lock.clicked {
+    animation: clickFlash 0.4s ease-out;
+}
+
+@keyframes clickFlash {
+    0% {
+        filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.8));
+    }
+    100% {
+        filter: drop-shadow(0 0 0px rgba(255, 255, 255, 0));
+    }
+}
+
+/* Ensure pseudo-elements don't create a background box */
+.toggle-lock::before,
+.toggle-lock::after,
+.toggle-lock * {
+    background: transparent !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+
+/* Ensure the inner font-awesome glyph has no box and proper sizing */
+.toggle-lock > i {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    line-height: 22px;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    vertical-align: middle;
+}
+
+/* Remove default focus outline but keep an accessible focus-visible ring */
+.toggle-lock:focus { outline: none; }
+.toggle-lock:focus-visible {
+    outline: 2px solid rgba(99,102,241,0.6);
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+/* Glow when password is hidden */
+.toggle-lock.glow {
+    color: #a78bfa; /* soft indigo glow */
+    /* subtle outer glow without a box */
+    filter: drop-shadow(0 6px 18px rgba(167,139,250,0.14));
+    transform: translateY(-50%) rotateX(6deg) scale(1.03);
+}
+
+/* Unlocked state when password is visible */
+.toggle-lock.unlocked {
+    color: #60a5fa; /* lighter accent */
+    transform: translateY(-50%) rotateX(0deg) scale(1);
+    filter: drop-shadow(0 6px 12px rgba(96,165,250,0.06)) saturate(1.05);
+}
+
+/* Soft 3D lock animations */
+.toggle-lock > i.anim-glow {
+    transition: transform 0.45s cubic-bezier(.2,.9,.2,1), color 0.2s ease;
+    transform-origin: 50% 50% -6px;
+}
+
+.toggle-lock > i.anim-unlock {
+    animation: lockFlip 520ms cubic-bezier(.2,.9,.2,1) forwards;
+}
+
+/* SVG lock styling */
+.lock-svg {
+    width: 22px;
+    height: 22px;
+    display: inline-block;
+}
+
+.toggle-lock .lock-svg.anim-glow {
+    transition: transform 0.45s cubic-bezier(.2,.9,.2,1), filter 0.2s ease;
+    transform-origin: 50% 50% -6px;
+}
+
+.toggle-lock .lock-svg.anim-unlock {
+    animation: lockFlip 520ms cubic-bezier(.2,.9,.2,1) forwards;
+}
+
+/* MCQ/AI logo styling */
+.mcq-logo {
+    width: 28px;
+    height: 28px;
+    display: inline-block;
+    transform-origin: 50% 50% -8px;
+}
+
+.mcq-logo.anim-3d {
+    animation: mcg-idle 2800ms ease-in-out infinite;
+}
+
+@keyframes mcg-idle {
+    0% { transform: rotateX(0deg) translateZ(0) translateY(0); }
+    40% { transform: rotateX(6deg) translateZ(4px) translateY(-1px); }
+    70% { transform: rotateX(-3deg) translateZ(2px) translateY(0); }
+    100% { transform: rotateX(0deg) translateZ(0) translateY(0); }
+}
+
+.mcq-logo.anim-unlock {
+    animation: lockFlip 560ms cubic-bezier(.15,.9,.25,1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mcq-logo.anim-3d { animation: none !important; }
+    .lock-icon.locked { animation: none !important; }
+    .lock-icon.unlocked .lock-shackle-open { animation: none !important; transition: opacity 0.3s; }
+    .lock-icon.unlocked .lock-body { animation: none !important; }
+    .lock-icon.unlocked .sparkle { animation: none !important; opacity: 0 !important; }
+    .toggle-lock.clicked { animation: none !important; }
+}
+
+/* Lock 3D idle and unlock animations */
+.lock-3d {
+    width: 28px;
+    height: 28px;
+    display: inline-block;
+    transform-origin: 50% 50% -8px;
+}
+
+.lock-3d.anim-3d {
+    animation: lockIdle 3000ms ease-in-out infinite;
+}
+
+@keyframes lockIdle {
+    0% { transform: rotateX(0deg) translateZ(0) translateY(0); }
+    45% { transform: rotateX(6deg) translateZ(5px) translateY(-1px); }
+    75% { transform: rotateX(-3deg) translateZ(2px) translateY(0); }
+    100% { transform: rotateX(0deg) translateZ(0) translateY(0); }
+}
+
+.lock-3d.anim-unlock { animation: lockFlip 560ms cubic-bezier(.15,.9,.25,1) forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+    .lock-3d.anim-3d,
+    .lock-3d.anim-unlock { animation: none !important; }
+}
+
+@keyframes lockFlip {
+    0% {
+        transform: rotateX(0deg) translateZ(0) scale(1);
+        filter: drop-shadow(0 4px 6px rgba(0,0,0,0.12));
+    }
+    40% {
+        transform: rotateX(18deg) translateZ(6px) scale(1.05);
+        filter: drop-shadow(0 10px 24px rgba(0,0,0,0.12));
+    }
+    70% {
+        transform: rotateX(-6deg) translateZ(3px) scale(1.02);
+    }
+    100% {
+        transform: rotateX(0deg) translateZ(0) scale(1);
+    }
+}
+
+/* small shimmer when unlocking */
+.toggle-lock > i.anim-unlock::after {
+    content: '';
+    position: absolute;
+    left: -6px;
+    top: -6px;
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(120deg, rgba(255,255,255,0.08), rgba(255,255,255,0));
+    transform: translateX(-30px) rotate(10deg);
+    opacity: 0;
+    animation: shimmer 520ms ease-out forwards;
+    pointer-events: none;
+    border-radius: 4px;
+}
+
+@keyframes shimmer {
+    to { transform: translateX(6px) rotate(10deg); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .toggle-lock > i.anim-unlock,
+    .toggle-lock > i.anim-glow {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Focus state for password input group */
+.input-group.password-group:has(.form-input:focus) {
+    background: transparent;
+}
+
+.input-group.password-group:has(.form-input:focus) .animated-icon-container {
+    border-color: rgba(99, 102, 241, 0.5);
+    background: rgba(31, 41, 55, 0.9);
+    color: #a5b4fc;
+}
+
+.input-group.password-group:has(.form-input:focus) .form-input {
+    border-color: rgb(99, 102, 241);
+}
+
+/* Keyboard focus indicator */
+.animated-icon-container:focus-visible {
+    outline: 2px solid rgba(99, 102, 241, 0.5);
+    outline-offset: 2px;
+}
+
+/* Accessibility: reduce motion preference */
+@media (prefers-reduced-motion: reduce) {
+    .strength-meter-fill {
+        transition: width 0.1s linear;
+    }
+
+    .strength-item,
+    .strength-container {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .strength-item.valid .strength-item-icon {
+        animation: none;
+    }
+
+    @keyframes slideDown {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+}
+
+/* ==================== EYE REVEAL TOGGLE ==================== */
+
+/* Circular neon eye toggle with hold-to-reveal support */
+.eye-toggle {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(99,102,241,0.25), rgba(17,24,39,0.6));
+    border: 1px solid rgba(99,102,241,0.35);
+    display: inline-grid;
+    place-items: center;
+    cursor: pointer;
+    isolation: isolate;
+    overflow: visible;
+}
+
+.eye-toggle:focus-visible { outline: 2px solid rgba(99,102,241,0.7); outline-offset: 2px; }
+
+.eye-ring {
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    background: conic-gradient(from var(--angle,0deg), #60a5fa, #a78bfa, #22d3ee, #60a5fa);
+    filter: blur(6px) saturate(1.2);
+    opacity: 0.75;
+    z-index: -1;
+    transition: opacity .2s ease;
+}
+
+.eye-toggle:hover .eye-ring { opacity: 1; }
+
+.eye-iris {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 40%, #ffffff 0%, #a5b4fc 30%, #6366f1 60%, #0ea5e9 100%);
+    box-shadow: inset 0 0 8px rgba(0,0,0,0.35);
+    transform: rotate(var(--iris,0deg));
+    transition: transform .6s cubic-bezier(.2,.9,.2,1);
+}
+
+.eye-lid {
+    position: absolute;
+    width: 70%;
+    height: 70%;
+    background: linear-gradient(#0b1220, rgba(11,18,32,0));
+    border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%;
+    top: -5%;
+    left: 15%;
+    transform-origin: 50% 0%;
+    transform: scaleY(var(--lid,0));
+    transition: transform .35s cubic-bezier(.2,.9,.2,1);
+    pointer-events: none;
+    opacity: .9;
+}
+
+/* Reveal overlay that slides like a curtain */
+.password-reveal-overlay {
+    position: absolute;
+    left: 0; right: 0; top: 0; bottom: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(120deg, rgba(99,102,241,.12), rgba(2,132,199,.12));
+    backdrop-filter: blur(6px) brightness(0.9);
+    transform: translateX(var(--revealX,0%));
+    transition: transform .45s cubic-bezier(.2,.9,.2,1), backdrop-filter .3s ease;
+}
+
+/* When revealing */
+.password-group.reveal-active .password-reveal-overlay {
+    --revealX: 100%;
+    backdrop-filter: blur(0px) brightness(1);
+}
+
+/* Countdown arc around the eye when latched */
+.eye-toggle[data-latched="true"] .eye-ring { animation: spin 1.4s linear infinite; }
+@keyframes spin { to { --angle: 360deg; } }
+
+/* Adjust input padding for the larger button (fallback) */
+.input-group.password-group .form-input { padding-right: 52px !important; }
+
+/* ==================== THEMES & VARIANTS ==================== */
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .strength-meter-container,
+    .strength-checklist {
+        background: rgba(255, 255, 255, 0.02);
+        border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .strength-meter-bar {
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+    .strength-item {
+        color: #e5e7eb;
+    }
+
+    .strength-item.invalid {
+        color: #9ca3af;
+    }
+
+    .strength-suggestions {
+        color: #d1d5db;
+    }
+}
+
+/* ==================== UTILITY CLASSES ==================== */
+
+.animation-complete {
+    opacity: 1;
+}
+
+/* Applied when Lottie fails to load */
+.fallback-active {
+    color: rgb(59, 130, 246);
+}
+
+/* Applied to inputs with text content */
+.has-value {
+    position: relative;
+}
+
+/* Animated icon loading state */
+.animated-icon-container.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}

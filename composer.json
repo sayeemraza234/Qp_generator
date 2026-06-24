@@ -1,0 +1,8 @@
+{
+    "require": {
+        "smalot/pdfparser": "^2.12",
+        "tecnickcom/tcpdf": "^6.6",
+        "phpmailer/phpmailer": "^6.9",
+        "google/apiclient": "^2.18"
+    }
+}

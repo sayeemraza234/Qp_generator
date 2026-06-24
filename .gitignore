@@ -1,0 +1,47 @@
+# Secrets and API Keys
+/includes/app_secrets.php
+credentials.json
+client_secret.json
+*.key
+*.secret
+
+# Logs
+/includes/ai.log
+/includes/error.log
+*.log
+
+# Uploaded files
+/uploads/
+/temp/
+
+# Environment files
+.env
+.env.local
+.env.production
+.env.configured
+
+# Composer binary (install via `composer install`)
+composer.phar
+
+# Development files
+/vendor/
+/node_modules/
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Backup files
+*.bak
+*.backup
+*.backup_*
+
+# Diagnostic / test output
+*.txt
+diagnosis_result.txt
+config_status.txt
+test_results.txt
